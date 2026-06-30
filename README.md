@@ -30,7 +30,7 @@ dependencyResolutionManagement {
 Then add the dependency (replace `TAG` with a released Git tag, e.g. `1.0.0`):
 
 ```gradle
-implementation 'com.github.redeyed:sentinel-android-sdk:TAG'
+implementation 'com.github.bruted:sentinel-android-sdk:TAG'
 ```
 
 ### Option B — Maven (after `./gradlew publish`)
