@@ -1,0 +1,64 @@
+// Redeyed Sentinel — Android CAPTCHA SDK
+// Gradle library module. Apply alongside the Android Gradle Plugin and
+// Kotlin plugin from the consuming project's root build.gradle.
+plugins {
+    id 'com.android.library'
+    id 'org.jetbrains.kotlin.android'
+    // Enables `maven-publish` so the artifact can be pushed to a Maven repo
+    // (or consumed via JitPack straight from the Git tag — see README).
+    id 'maven-publish'
+}
+
+android {
+    namespace 'com.redeyed.captcha'
+    compileSdk 34
+
+    defaultConfig {
+        minSdk 24
+        consumerProguardFiles 'consumer-rules.pro'
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    kotlinOptions {
+        jvmTarget = '17'
+    }
+
+    // The view is XML/Compose friendly; nothing here pulls in heavy deps.
+    publishing {
+        singleVariant('release') {
+            withSourcesJar()
+        }
+    }
+}
+
+dependencies {
+    implementation 'androidx.core:core-ktx:1.13.1'
+    // WebView lives in the framework; no extra runtime dependency required.
+}
+
+// ---------------------------------------------------------------------------
+// Publishing — lets you `./gradlew publishReleasePublicationTo...`
+// JitPack picks this up automatically from a tagged Git release.
+// ---------------------------------------------------------------------------
+afterEvaluate {
+    publishing {
+        publications {
+            release(MavenPublication) {
+                from components.release
+                groupId = 'com.redeyed'
+                artifactId = 'captcha'
+                version = '1.0.0'
+            }
+        }
+    }
+}

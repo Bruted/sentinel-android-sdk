@@ -1,0 +1,36 @@
+package com.redeyed.captcha
+
+/**
+ * Immutable configuration for a Sentinel CAPTCHA widget.
+ *
+ * The **only** required value is the public [siteKey] you create in the
+ * Redeyed Lab (https://redeyed.com/lab). The site key is safe to ship inside
+ * the app — it is public by design. Your secret **API key is never used in the
+ * app**: verification happens on your own server (see the README).
+ *
+ * @property siteKey  Public Sentinel site key, e.g. "redeyed-web".
+ * @property widget   Optional widget type (e.g. "behavioral", "checkbox").
+ *                    Maps to the `data-widget` attribute.
+ * @property theme    Optional theme (e.g. "auto", "light", "dark").
+ *                    Maps to the `data-theme` attribute.
+ * @property scheme   Optional colour scheme (e.g. "default").
+ *                    Maps to the `data-scheme` attribute.
+ * @property baseUrl  Origin that serves `sentinel.js`. Defaults to the
+ *                    Redeyed production host. Override only for self-hosting.
+ */
+data class SentinelCaptcha @JvmOverloads constructor(
+    val siteKey: String,
+    val widget: String? = null,
+    val theme: String? = null,
+    val scheme: String? = null,
+    val baseUrl: String = DEFAULT_BASE_URL,
+) {
+    init {
+        require(siteKey.isNotBlank()) { "Sentinel siteKey must not be blank." }
+    }
+
+    companion object {
+        /** Default origin for the hosted Sentinel widget. */
+        const val DEFAULT_BASE_URL: String = "https://redeyed.com"
+    }
+}
