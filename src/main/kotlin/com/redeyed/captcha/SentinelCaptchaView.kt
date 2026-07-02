@@ -25,8 +25,9 @@ import android.widget.FrameLayout
  *
  * ### What it does NOT do
  * It deliberately performs **no verification**. Send the token to *your own
- * server*, which calls `POST {baseUrl}/api/v1/verify` with the secret
- * `X-Api-Key` header. The API key must never live in the app.
+ * server*, which calls `POST {baseUrl}/sentinel/siteverify` with a JSON body of
+ * `{ "secret": "<SECRET KEY>", "response": "<token>" }` (optional `"remoteip"`).
+ * The Secret Key must never live in the app.
  *
  * ### XML usage
  * ```xml
