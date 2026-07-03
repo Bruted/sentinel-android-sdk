@@ -82,9 +82,10 @@ captcha.onToken = { token -> sendTokenToServer(token) }
 captcha.configure(
     SentinelCaptcha(
         siteKey = "redeyed-web",
-        widget  = "behavioral",   // optional
-        theme   = "auto",          // optional
-        scheme  = "default"        // optional
+        widget     = "behavioral",   // optional
+        theme      = "auto",          // optional
+        scheme     = "default",       // optional
+        difficulty = "medium"         // optional: easy|medium|hard|max or 1-6
         // baseUrl defaults to https://redeyed.com
     )
 )

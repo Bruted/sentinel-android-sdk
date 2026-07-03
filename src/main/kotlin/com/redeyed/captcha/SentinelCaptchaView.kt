@@ -91,6 +91,10 @@ class SentinelCaptchaView @JvmOverloads constructor(
     var scheme: String? = null
         set(value) { field = value; reload() }
 
+    /** Optional challenge difficulty → `data-difficulty`. Reloads when changed. */
+    var difficulty: String? = null
+        set(value) { field = value; reload() }
+
     /** Origin serving `sentinel.js`. Reloads when changed. */
     var baseUrl: String = SentinelCaptcha.DEFAULT_BASE_URL
         set(value) { field = value; reload() }
@@ -140,6 +144,7 @@ class SentinelCaptchaView @JvmOverloads constructor(
             widget = config.widget
             theme = config.theme
             scheme = config.scheme
+            difficulty = config.difficulty
             baseUrl = config.baseUrl
             siteKey = config.siteKey
         } finally {
@@ -165,6 +170,7 @@ class SentinelCaptchaView @JvmOverloads constructor(
             widget?.let { append(" data-widget=\"").append(escapeHtmlAttr(it)).append('"') }
             theme?.let { append(" data-theme=\"").append(escapeHtmlAttr(it)).append('"') }
             scheme?.let { append(" data-scheme=\"").append(escapeHtmlAttr(it)).append('"') }
+            difficulty?.let { append(" data-difficulty=\"").append(escapeHtmlAttr(it)).append('"') }
         }
         val scriptSrc = escapeHtmlAttr("$baseUrl/sentinel.js")
 

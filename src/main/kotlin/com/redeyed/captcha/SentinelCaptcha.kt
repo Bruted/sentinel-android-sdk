@@ -15,6 +15,9 @@ package com.redeyed.captcha
  *                    Maps to the `data-theme` attribute.
  * @property scheme   Optional colour scheme (e.g. "default").
  *                    Maps to the `data-scheme` attribute.
+ * @property difficulty Optional challenge difficulty ("easy", "medium", "hard",
+ *                    "max", or "1".."6"). Maps to the `data-difficulty`
+ *                    attribute. Only raises difficulty above the adaptive baseline.
  * @property baseUrl  Origin that serves `sentinel.js`. Defaults to the
  *                    Redeyed production host. Override only for self-hosting.
  */
@@ -23,6 +26,7 @@ data class SentinelCaptcha @JvmOverloads constructor(
     val widget: String? = null,
     val theme: String? = null,
     val scheme: String? = null,
+    val difficulty: String? = null,
     val baseUrl: String = DEFAULT_BASE_URL,
 ) {
     init {
