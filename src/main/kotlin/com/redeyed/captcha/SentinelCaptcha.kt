@@ -9,12 +9,16 @@ package com.redeyed.captcha
  * app**: verification happens on your own server (see the README).
  *
  * @property siteKey  Public Sentinel site key, e.g. "redeyed-web".
- * @property widget   Optional widget type (e.g. "behavioral", "checkbox").
+ * @property widget   Optional challenge type (e.g. "adaptive", "all",
+ *                    "behavioral", "press_hold", "shape_match").
  *                    Maps to the `data-widget` attribute.
  * @property theme    Optional theme (e.g. "auto", "light", "dark").
  *                    Maps to the `data-theme` attribute.
  * @property scheme   Optional colour scheme (e.g. "default").
  *                    Maps to the `data-scheme` attribute.
+ * @property difficulty Optional challenge difficulty ("easy", "medium", "hard",
+ *                    "max", or "1".."6"). Maps to the `data-difficulty`
+ *                    attribute. Only raises difficulty above the adaptive baseline.
  * @property baseUrl  Origin that serves `sentinel.js`. Defaults to the
  *                    Redeyed production host. Override only for self-hosting.
  */
@@ -23,6 +27,7 @@ data class SentinelCaptcha @JvmOverloads constructor(
     val widget: String? = null,
     val theme: String? = null,
     val scheme: String? = null,
+    val difficulty: String? = null,
     val baseUrl: String = DEFAULT_BASE_URL,
 ) {
     init {
