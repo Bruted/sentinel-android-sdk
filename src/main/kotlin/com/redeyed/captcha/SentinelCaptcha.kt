@@ -20,7 +20,7 @@ package com.redeyed.captcha
  *                    "max", or "1".."6"). Maps to the `data-difficulty`
  *                    attribute. Only raises difficulty above the adaptive baseline.
  * @property baseUrl  Origin that serves `sentinel.js`. Defaults to the
- *                    Redeyed production host. Override only for self-hosting.
+ *                    Redeyed production host. Override only for a custom endpoint.
  */
 data class SentinelCaptcha @JvmOverloads constructor(
     val siteKey: String,
