@@ -28,7 +28,7 @@ dependencyResolutionManagement {
 }
 ```
 
-Then add the dependency (replace `TAG` with a released Git tag, e.g. `1.0.0`):
+Then add the dependency (replace `TAG` with a released Git tag, e.g. `1.0.1`):
 
 ```gradle
 implementation 'com.github.bruted:sentinel-android-sdk:TAG'
@@ -37,7 +37,7 @@ implementation 'com.github.bruted:sentinel-android-sdk:TAG'
 ### Option B — Maven (after `./gradlew publish`)
 
 ```gradle
-implementation 'com.redeyed:captcha:1.0.0'
+implementation 'com.redeyed:captcha:1.0.1'
 ```
 
 ### Option C — Local module
@@ -84,12 +84,18 @@ captcha.configure(
         siteKey = "redeyed-web",
         widget     = "behavioral",   // optional
         theme      = "auto",          // optional
-        scheme     = "default",       // optional
-        difficulty = "medium"         // optional: easy|medium|hard|max or 1-6
+        scheme     = "default",       // optional: see schemes below
+        difficulty = "medium",        // optional: easy|medium|hard|max or 1-6
+        width      = "full"           // optional → data-width (e.g. full|100%|340px)
         // baseUrl defaults to https://redeyed.com
     )
 )
 ```
+
+**Colour schemes** (`scheme` → `data-scheme`): `default`, `ocean`, `forest`,
+`sunset`, `graphite`, `royalty`, `ruby`, `hacker`, `monochrome`, `midnight`,
+`aurora`. (`midnight` and `aurora` are premium/animated; entitlement is enforced
+server-side.)
 
 ## Usage (Jetpack Compose)
 
@@ -148,6 +154,11 @@ Inside that page it listens for the bubbling `sentinel:solved` CustomEvent
 `sentinel-token` input. The token is bridged to native via an
 `@JavascriptInterface` named **`Sentinel`** → your `onToken` callback. The site
 key is HTML-attribute-escaped before being injected.
+
+## Changelog
+
+### 1.0.1
+- Add `width` option (`data-width`) and `midnight`/`aurora` schemes.
 
 ## License
 

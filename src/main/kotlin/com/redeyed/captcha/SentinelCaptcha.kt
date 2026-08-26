@@ -14,11 +14,16 @@ package com.redeyed.captcha
  *                    Maps to the `data-widget` attribute.
  * @property theme    Optional theme (e.g. "auto", "light", "dark").
  *                    Maps to the `data-theme` attribute.
- * @property scheme   Optional colour scheme (e.g. "default").
- *                    Maps to the `data-scheme` attribute.
+ * @property scheme   Optional colour scheme. Maps to the `data-scheme`
+ *                    attribute. One of: "default", "ocean", "forest", "sunset",
+ *                    "graphite", "royalty", "ruby", "hacker", "monochrome",
+ *                    "midnight", "aurora". ("midnight"/"aurora" are premium and
+ *                    the server enforces entitlement.)
  * @property difficulty Optional challenge difficulty ("easy", "medium", "hard",
  *                    "max", or "1".."6"). Maps to the `data-difficulty`
  *                    attribute. Only raises difficulty above the adaptive baseline.
+ * @property width    Optional widget width (e.g. "full", "100%", "340px").
+ *                    Maps to the `data-width` attribute. Emitted only when set.
  * @property baseUrl  Origin that serves `sentinel.js`. Defaults to the
  *                    Redeyed production host. Override only for a custom endpoint.
  */
@@ -28,6 +33,7 @@ data class SentinelCaptcha @JvmOverloads constructor(
     val theme: String? = null,
     val scheme: String? = null,
     val difficulty: String? = null,
+    val width: String? = null,
     val baseUrl: String = DEFAULT_BASE_URL,
 ) {
     init {
