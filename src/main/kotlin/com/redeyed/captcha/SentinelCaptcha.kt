@@ -22,6 +22,10 @@ package com.redeyed.captcha
  * @property difficulty Optional challenge difficulty ("easy", "medium", "hard",
  *                    "max", or "1".."6"). Maps to the `data-difficulty`
  *                    attribute. Only raises difficulty above the adaptive baseline.
+ * @property widgetSteps Optional number of verification steps (1..7). Maps to
+ *                    the `data-widget-steps` attribute. Paid plans only, and a
+ *                    floor: it raises the step count above the adaptive
+ *                    baseline and never lowers it.
  * @property width    Optional widget width (e.g. "full", "100%", "340px").
  *                    Maps to the `data-width` attribute. Emitted only when set.
  * @property baseUrl  Origin that serves `sentinel.js`. Defaults to the
@@ -33,6 +37,7 @@ data class SentinelCaptcha @JvmOverloads constructor(
     val theme: String? = null,
     val scheme: String? = null,
     val difficulty: String? = null,
+    val widgetSteps: Int? = null,
     val width: String? = null,
     val baseUrl: String = DEFAULT_BASE_URL,
 ) {
